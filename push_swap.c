@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:07 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/30 17:37:05 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/30 17:56:49 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ int	main(int argc, char *argv[])
 	if (argc < 2)
 		return (0);
 	if (argc == 2)
-		a = parse_single_arg(argv[1]);
+		a = parse_single_arg(argv[1]); // TODO: not working, fix
 	else
 		a = parse_multiple_args(argc, argv);
 	size = stack_size(a);
