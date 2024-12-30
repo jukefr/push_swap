@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:27:41 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/30 15:46:40 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/30 16:00:35 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,20 @@
 */
 void	sa(t_stack *a)
 {
+	size_t	size;
+	t_stack	*first;
+	t_stack	*second;
+
 	ft_printf("sa\n");
-	if (a->size < 2)
+	size = stack_size(a);
+	if (size < 2)
 		return ;
-	swap_top(a);
+	first = a;
+	second = a->next;
+	first->next = second->next;
+	second->next = first;
+	first->prev = second;
+	second->prev = NULL;
 }
 
 /*
@@ -31,10 +41,20 @@ void	sa(t_stack *a)
 */
 void	sb(t_stack *b)
 {
+	size_t	size;
+	t_stack	*first;
+	t_stack	*second;
+
 	ft_printf("sb\n");
-	if (b->size < 2)
+	size = stack_size(b);
+	if (size < 2)
 		return ;
-	swap_top(b);
+	first = b;
+	second = b->next;
+	first->next = second->next;
+	second->next = first;
+	first->prev = second;
+	second->prev = NULL;
 }
 
 /*

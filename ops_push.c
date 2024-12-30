@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:40:53 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/30 15:47:18 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/30 15:54:16 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,9 @@
 void	pa(t_stack *a, t_stack *b)
 {
 	ft_printf("pa\n");
+	if (!b)
+		return ;
+    
 }
 
 /*
