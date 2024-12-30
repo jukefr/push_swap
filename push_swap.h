@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:11 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/30 17:21:10 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/30 17:46:38 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,5 +42,12 @@ void				rrr(t_stack *a, t_stack *b);
 
 size_t				stack_size(t_stack *stack);
 t_stack				*stack_last(t_stack *stack);
+t_stack				*stack_new(int value);
+void				stack_free(t_stack *stack);
+t_stack				*stack_first(t_stack *stack);
+
+void				sort_2(t_stack *a);
+
+void				sort_3(t_stack *a);
 
 #endif // PUSH_SWAP_H
