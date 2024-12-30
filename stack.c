@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:37:19 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/30 15:46:12 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/30 16:30:25 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,4 +25,13 @@ size_t	stack_size(t_stack *stack)
 		current = current->next;
 	}
 	return (size);
+}
+t_stack	*stack_last(t_stack *stack)
+{
+	t_stack *current;
+
+	current = stack;
+	while (current->next)
+		current = current->next;
+	return (current);
 }

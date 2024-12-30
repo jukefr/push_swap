@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:11 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/30 15:55:11 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/30 16:30:48 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,5 +29,6 @@ typedef struct s_stack
 }					t_stack;
 
 size_t				stack_size(t_stack *stack);
+t_stack				*stack_last(t_stack *stack);
 
 #endif // PUSH_SWAP_H
