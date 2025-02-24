@@ -68,8 +68,8 @@ t_stack	*stack_first(t_stack *stack)
 
 void	stack_free(t_stack *stack)
 {
-	t_stack	*current;
-	t_stack	*next;
+	t_stack *current;
+	t_stack *next;
 
 	current = stack_first(stack);
 	while (current)

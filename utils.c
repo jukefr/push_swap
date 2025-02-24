@@ -13,9 +13,9 @@
 #include "push_swap.h"
 #include <stdlib.h>
 
-void free_split(char **split)
+void	free_split(char **split)
 {
-	size_t	counter;
+	size_t counter;
 
 	counter = 0;
 	while (split[counter])

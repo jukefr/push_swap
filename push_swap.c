@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:07 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 18:04:06 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 18:08:37 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,9 +113,7 @@ int	main(int argc, char *argv[])
 	else if (size == 3)
 		sort_3(a);
 	else
-	{
-		// TODO: implement turkish sorting
-	}
+		sort_turkish(a, b);
 	stack_free(a);
 	stack_free(b);
 	return (0);

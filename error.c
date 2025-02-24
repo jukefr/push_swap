@@ -10,15 +10,15 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
 #include "libft/libft.h"
-#include <unistd.h>
+#include "push_swap.h"
 #include <stdlib.h>
+#include <unistd.h>
 
-void error(t_stack *a, t_stack *b)
+void	error(t_stack *a, t_stack *b)
 {
-    ft_putstr_fd("Error\n", STDERR_FILENO);
-    stack_free(a);
-    stack_free(b);
-    exit(1);
+	ft_putstr_fd("Error\n", STDERR_FILENO);
+	stack_free(a);
+	stack_free(b);
+	exit(1);
 }

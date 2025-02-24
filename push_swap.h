@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:11 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 18:03:50 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 18:09:12 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,10 +50,12 @@ void				sort_2(t_stack *a);
 
 void				sort_3(t_stack *a);
 
+void				sort_turkish(t_stack *a, t_stack *b);
+
 long				atol(const char *nptr);
 
 bool				has_duplicates(t_stack *a);
-bool 				is_numeric(char *str);
+bool				is_numeric(char *str);
 bool				is_int(char *str);
 bool				is_sorted(t_stack *a);
 
