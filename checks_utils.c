@@ -6,12 +6,11 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/24 16:23:48 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 16:26:34 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 18:49:48 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
-#include "push_swap.h"
 #include <stdbool.h>
 
 static int	ft_issign(const char c)

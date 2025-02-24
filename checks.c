@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/24 15:40:49 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 18:01:33 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 18:49:31 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include <limits.h>
 #include <stdbool.h>
 
-bool	has_duplicates(t_stack *a)
+bool	has_duplicates(t_stack **a)
 {
 	t_stack	*outer_loop;
 	t_stack	*inner_loop;
@@ -74,7 +74,7 @@ bool	is_int(char *str)
 	}
 	return (true);
 }
-bool	is_sorted(t_stack *a)
+bool	is_sorted(t_stack **a)
 {
 	t_stack *current;
 	t_stack *next;

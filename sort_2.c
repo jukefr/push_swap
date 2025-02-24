@@ -6,19 +6,19 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 16:46:15 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/30 16:48:34 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 18:56:52 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sort_2(t_stack *a)
+void	sort_2(t_stack **a)
 {
 	t_stack *first;
 	t_stack *second;
 
-	first = a;
-	second = a->next;
+	first = stack_first(a);
+	second = first->next;
 	if (first->value > second->value)
 		sa(a);
 }

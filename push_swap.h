@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:11 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 18:09:12 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 18:49:21 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,38 +28,38 @@ typedef struct s_stack
 	struct s_stack	*prev;
 }					t_stack;
 
-void				sa(t_stack *a);
-void				sb(t_stack *b);
-void				ss(t_stack *a, t_stack *b);
-void				pa(t_stack *a, t_stack *b);
-void				pb(t_stack *a, t_stack *b);
-void				ra(t_stack *a);
-void				rb(t_stack *b);
-void				rr(t_stack *a, t_stack *b);
-void				rra(t_stack *a);
-void				rrb(t_stack *b);
-void				rrr(t_stack *a, t_stack *b);
+void				sa(t_stack **a);
+void				sb(t_stack **b);
+void				ss(t_stack **a, t_stack **b);
+void				pa(t_stack **a, t_stack **b);
+void				pb(t_stack **a, t_stack **b);
+void				ra(t_stack **a);
+void				rb(t_stack **b);
+void				rr(t_stack **a, t_stack **b);
+void				rra(t_stack **a);
+void				rrb(t_stack **b);
+void				rrr(t_stack **a, t_stack **b);
 
-size_t				stack_size(t_stack *stack);
-t_stack				*stack_last(t_stack *stack);
+size_t				stack_size(t_stack **stack);
+t_stack				*stack_last(t_stack **stack);
 t_stack				*stack_new(int value);
-void				stack_free(t_stack *stack);
-t_stack				*stack_first(t_stack *stack);
+void				stack_free(t_stack **stack);
+t_stack				*stack_first(t_stack **stack);
 
-void				sort_2(t_stack *a);
+void				sort_2(t_stack **a);
 
-void				sort_3(t_stack *a);
+void				sort_3(t_stack **a);
 
-void				sort_turkish(t_stack *a, t_stack *b);
+void				sort_turkish(t_stack **a, t_stack **b);
 
 long				atol(const char *nptr);
 
-bool				has_duplicates(t_stack *a);
+bool				has_duplicates(t_stack **a);
 bool				is_numeric(char *str);
 bool				is_int(char *str);
-bool				is_sorted(t_stack *a);
+bool				is_sorted(t_stack **a);
 
-void				error(t_stack *a, t_stack *b);
+void				error(t_stack **a, t_stack **b);
 
 void				free_split(char **split);
 

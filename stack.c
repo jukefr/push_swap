@@ -6,20 +6,20 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:37:19 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 16:45:00 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 18:58:12 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdlib.h>
 
-size_t	stack_size(t_stack *stack)
+size_t	stack_size(t_stack **stack)
 {
 	size_t	size;
 	t_stack	*current;
 
 	size = 0;
-	current = stack;
+	current = stack_first(stack);
 	while (current)
 	{
 		size++;
@@ -27,11 +27,11 @@ size_t	stack_size(t_stack *stack)
 	}
 	return (size);
 }
-t_stack	*stack_last(t_stack *stack)
+t_stack	*stack_last(t_stack **stack)
 {
 	t_stack	*current;
 
-	current = stack;
+	current = stack_first(stack);
 	while (current->next)
 		current = current->next;
 	return (current);
@@ -54,11 +54,11 @@ t_stack	*stack_new(int value)
 	new_node->prev = NULL;
 	return (new_node);
 }
-t_stack	*stack_first(t_stack *stack)
+t_stack	*stack_first(t_stack **stack)
 {
 	t_stack	*current;
 
-	current = stack;
+	current = *stack;
 	if (!current)
 		return (NULL);
 	while (current->prev)
@@ -66,7 +66,7 @@ t_stack	*stack_first(t_stack *stack)
 	return (current);
 }
 
-void	stack_free(t_stack *stack)
+void	stack_free(t_stack **stack)
 {
 	t_stack *current;
 	t_stack *next;
