@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:11 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 17:38:50 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 18:03:50 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,7 @@ long				atol(const char *nptr);
 bool				has_duplicates(t_stack *a);
 bool 				is_numeric(char *str);
 bool				is_int(char *str);
+bool				is_sorted(t_stack *a);
 
 void				error(t_stack *a, t_stack *b);
 

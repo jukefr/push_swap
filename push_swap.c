@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:07 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 17:46:55 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 18:04:06 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,7 @@ int	main(int argc, char *argv[])
 	t_stack	*b;
 	size_t	size;
 
+	a = NULL;
 	b = NULL;
 	if (argc < 2)
 		return (0);
@@ -102,6 +103,8 @@ int	main(int argc, char *argv[])
 		a = parse_multiple_args(argc, argv);
 	if (has_duplicates(a))
 		error(a, b);
+	if (is_sorted(a))
+		return (0);
 	size = stack_size(a);
 	if (size < 2)
 		return (0);

@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/24 15:40:49 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 16:38:00 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 18:01:33 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,25 @@ bool is_int(char *str)
         if (len == 10)
             if (atol(str) > INT_MAX)
                 return (false);
+    }
+    return (true);
+}
+bool is_sorted(t_stack *a)
+{
+    t_stack *current;
+    t_stack *next;
+
+    current = stack_first(a);
+    while (current)
+    {
+        next = current->next;
+        while (next)
+        {
+            if (current->value > next->value)
+                return (false);
+            next = next->next;
+        }
+        current = current->next;
     }
     return (true);
 }
