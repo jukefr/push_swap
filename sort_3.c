@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 16:48:47 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 18:57:12 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 19:05:30 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ void	sort_3(t_stack **a)
 		rra(a);
 	first = stack_first(a);
 	second = first->next;
-	third = second->next;
 	if (first->value > second->value)
 		sa(a);
 }

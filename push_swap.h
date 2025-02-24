@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:11 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 18:49:21 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 20:39:41 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,8 @@ t_stack				*stack_last(t_stack **stack);
 t_stack				*stack_new(int value);
 void				stack_free(t_stack **stack);
 t_stack				*stack_first(t_stack **stack);
+t_stack 			*stack_max(t_stack **stack);
+t_stack 			*stack_min(t_stack **stack);
 
 void				sort_2(t_stack **a);
 

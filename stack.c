@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:37:19 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 18:58:12 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 20:39:30 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,4 +78,36 @@ void	stack_free(t_stack **stack)
 		free(current);
 		current = next;
 	}
+}
+
+t_stack *stack_max(t_stack **stack)
+{
+	t_stack *current;
+	t_stack *largest;
+
+	current = stack_first(stack);
+	largest = current;
+	while (current)
+	{
+		if (current->value > largest->value)
+			largest = current;
+		current = current->next;
+	}
+	return (largest);
+}
+
+t_stack *stack_min(t_stack **stack)
+{
+	t_stack *current;
+	t_stack *smallest;
+
+	current = stack_first(stack);
+	smallest = current;
+	while (current)
+	{
+		if (current->value < smallest->value)
+			smallest = current;
+		current = current->next;
+	}
+	return (smallest);
 }
