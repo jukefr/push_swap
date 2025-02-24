@@ -6,19 +6,19 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:40:53 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 18:50:10 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 21:38:22 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
 #include "push_swap.h"
 
-static void push(t_stack **dst, t_stack **src)
+static void	push(t_stack **dst, t_stack **src)
 {
-	t_stack *first_dst;
-	t_stack *first_src;
-	t_stack *second_src;
-	
+	t_stack	*first_dst;
+	t_stack	*first_src;
+	t_stack	*second_src;
+
 	first_dst = stack_first(dst);
 	first_src = stack_first(src);
 	second_src = first_src->next;
@@ -40,6 +40,8 @@ void	pa(t_stack **a, t_stack **b)
 {
 	ft_printf("pa\n");
 	push(a, b);
+	set_index(a);
+	set_index(b);
 }
 
 /*
@@ -51,4 +53,6 @@ void	pb(t_stack **a, t_stack **b)
 {
 	ft_printf("pb\n");
 	push(b, a);
+	set_index(a);
+	set_index(b);
 }

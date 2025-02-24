@@ -6,14 +6,14 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:44:09 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 19:02:27 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 21:38:47 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
 #include "push_swap.h"
 
-static void reverse_rotate(t_stack **stack)
+static void	reverse_rotate(t_stack **stack)
 {
 	size_t	size;
 	t_stack	*first;
@@ -39,6 +39,7 @@ void	rra(t_stack **a)
 {
 	ft_printf("rra\n");
 	reverse_rotate(a);
+	set_index(a);
 }
 
 /*
@@ -49,6 +50,7 @@ void	rrb(t_stack **b)
 {
 	ft_printf("rrb\n");
 	reverse_rotate(b);
+	set_index(b);
 }
 
 /*
@@ -59,4 +61,6 @@ void	rrr(t_stack **a, t_stack **b)
 	ft_printf("rrr\n");
 	reverse_rotate(a);
 	reverse_rotate(b);
+	set_index(a);
+	set_index(b);
 }

@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:43:14 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 19:01:28 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 21:38:37 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ void	ra(t_stack **a)
 {
 	ft_printf("ra\n");
 	rotate(a);
+	set_index(a);
 }
 
 /*
@@ -49,6 +50,7 @@ void	rb(t_stack **b)
 {
 	ft_printf("rb\n");
 	rotate(b);
+	set_index(b);
 }
 
 /*
@@ -59,4 +61,6 @@ void	rr(t_stack **a, t_stack **b)
 	ft_printf("rr\n");
 	rotate(a);
 	rotate(b);
+	set_index(a);
+	set_index(b);
 }

@@ -6,7 +6,7 @@
 #    By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/30 11:59:11 by kjullien          #+#    #+#              #
-#    Updated: 2025/02/24 17:38:57 by kjullien         ###   ########.fr        #
+#    Updated: 2025/02/24 21:36:51 by kjullien         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ FLAGS = -Wall -Wextra -Werror -g3
 NAME = push_swap
 SOURCES = ops_push.c ops_rotate.c ops_rrotate.c ops_swap.c push_swap.c \
 	sort_2.c sort_3.c sort_turkish.c stack.c checks.c error.c checks_utils.c \
-	utils.c
+	utils.c sort_utils.c
 OBJECTS = $(SOURCES:.c=.o)
 
 all: $(NAME)

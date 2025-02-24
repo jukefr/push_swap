@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:11 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 20:39:41 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 21:37:45 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,8 @@ t_stack				*stack_last(t_stack **stack);
 t_stack				*stack_new(int value);
 void				stack_free(t_stack **stack);
 t_stack				*stack_first(t_stack **stack);
-t_stack 			*stack_max(t_stack **stack);
-t_stack 			*stack_min(t_stack **stack);
+t_stack				*stack_max(t_stack **stack);
+t_stack				*stack_min(t_stack **stack);
 
 void				sort_2(t_stack **a);
 
@@ -64,5 +64,10 @@ bool				is_sorted(t_stack **a);
 void				error(t_stack **a, t_stack **b);
 
 void				free_split(char **split);
+
+void				set_index(t_stack **stack);
+void				set_target(t_stack **src, t_stack **dst);
+void				set_cost(t_stack **src, t_stack **dst);
+t_stack				*set_cheapest(t_stack **stack);
 
 #endif // PUSH_SWAP_H
