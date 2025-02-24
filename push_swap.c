@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:07 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 16:33:20 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 17:46:55 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,8 @@
 t_stack	*parse_single_arg(char *arg)
 {
 	char	**split;
-	int		split_size;
+	size_t	split_size;
+	size_t	counter;
 	t_stack	*stack;
 	t_stack	*new_node;
 	t_stack	*last;
@@ -29,13 +30,18 @@ t_stack	*parse_single_arg(char *arg)
 	while (split[split_size])
 		split_size++;
 	stack = NULL;
-	// TODO: check if arg is numeric
-	while (split_size--)
+	counter = 0;
+	while (counter < split_size)
 	{
-		new_node = stack_new(ft_atoi(split[split_size]));
+		if (!is_numeric(split[counter]) || !is_int(split[counter]))
+		{
+			free_split(split);
+			error(stack, NULL);
+		}
+		new_node = stack_new(ft_atoi(split[counter]));
 		if (!new_node)
 		{
-			free(split);
+			free_split(split);
 			error(stack, NULL);
 		}
 		if (!stack)
@@ -46,8 +52,9 @@ t_stack	*parse_single_arg(char *arg)
 			last->next = new_node;
 			new_node->prev = last;
 		}
+		counter++;
 	}
-	free(split);
+	free_split(split);
 	return (stack);
 }
 
@@ -90,7 +97,7 @@ int	main(int argc, char *argv[])
 	if (argc < 2)
 		return (0);
 	if (argc == 2)
-		a = parse_single_arg(argv[1]); // TODO: not working, fix
+		a = parse_single_arg(argv[1]);
 	else
 		a = parse_multiple_args(argc, argv);
 	if (has_duplicates(a))

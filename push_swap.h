@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:11 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 16:25:11 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 17:38:50 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,5 +57,7 @@ bool 				is_numeric(char *str);
 bool				is_int(char *str);
 
 void				error(t_stack *a, t_stack *b);
+
+void				free_split(char **split);
 
 #endif // PUSH_SWAP_H
