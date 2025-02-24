@@ -6,47 +6,29 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:43:14 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 18:51:53 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 19:01:28 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
 #include "push_swap.h"
 
-void	ra_no_print(t_stack **a)
+static void	rotate(t_stack **stack)
 {
 	size_t	size;
 	t_stack	*first;
 	t_stack	*last;
 
-	size = stack_size(a);
+	size = stack_size(stack);
 	if (size < 2)
 		return ;
-	first = stack_first(a);
-	last = stack_last(a);
+	first = stack_first(stack);
+	last = stack_last(stack);
+	*stack = first->next;
 	first->next->prev = NULL;
 	last->next = first;
 	first->next = NULL;
 	first->prev = last;
-	*a = first;
-}
-
-void	rb_no_print(t_stack **b)
-{
-	size_t	size;
-	t_stack	*first;
-	t_stack	*last;
-
-	size = stack_size(b);
-	if (size < 2)
-		return ;
-	first = stack_first(b);
-	last = stack_last(b);
-	first->next->prev = NULL;
-	last->next = first;
-	first->next = NULL;
-	first->prev = last;
-	*b = first;
 }
 
 /*
@@ -56,7 +38,7 @@ void	rb_no_print(t_stack **b)
 void	ra(t_stack **a)
 {
 	ft_printf("ra\n");
-	ra_no_print(a);
+	rotate(a);
 }
 
 /*
@@ -66,7 +48,7 @@ void	ra(t_stack **a)
 void	rb(t_stack **b)
 {
 	ft_printf("rb\n");
-	rb_no_print(b);
+	rotate(b);
 }
 
 /*
@@ -75,6 +57,6 @@ void	rb(t_stack **b)
 void	rr(t_stack **a, t_stack **b)
 {
 	ft_printf("rr\n");
-	ra_no_print(a);
-	rb_no_print(b);
+	rotate(a);
+	rotate(b);
 }
