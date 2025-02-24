@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:37:19 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/30 17:46:27 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 16:45:00 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,26 +54,28 @@ t_stack	*stack_new(int value)
 	new_node->prev = NULL;
 	return (new_node);
 }
+t_stack	*stack_first(t_stack *stack)
+{
+	t_stack	*current;
+
+	current = stack;
+	if (!current)
+		return (NULL);
+	while (current->prev)
+		current = current->prev;
+	return (current);
+}
 
 void	stack_free(t_stack *stack)
 {
 	t_stack	*current;
 	t_stack	*next;
 
-	current = stack;
+	current = stack_first(stack);
 	while (current)
 	{
 		next = current->next;
 		free(current);
 		current = next;
 	}
-}
-t_stack	*stack_first(t_stack *stack)
-{
-	t_stack	*current;
-
-	current = stack;
-	while (current->prev)
-		current = current->prev;
-	return (current);
 }

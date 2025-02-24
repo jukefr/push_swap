@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:07 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/30 17:56:49 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/24 16:33:20 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,19 +24,19 @@ t_stack	*parse_single_arg(char *arg)
 
 	split = ft_split(arg, ' ');
 	if (!split)
-		return (NULL);
+		error(NULL, NULL);
 	split_size = 0;
 	while (split[split_size])
 		split_size++;
 	stack = NULL;
+	// TODO: check if arg is numeric
 	while (split_size--)
 	{
 		new_node = stack_new(ft_atoi(split[split_size]));
 		if (!new_node)
 		{
-			stack_free(stack);
 			free(split);
-			return (NULL);
+			error(stack, NULL);
 		}
 		if (!stack)
 			stack = new_node;
@@ -62,12 +62,11 @@ t_stack	*parse_multiple_args(int argc, char *argv[])
 	i = 1;
 	while (i < argc)
 	{
+		if (!is_numeric(argv[i]) || !is_int(argv[i]))
+			error(stack, NULL);
 		new_node = stack_new(ft_atoi(argv[i]));
 		if (!new_node)
-		{
-			stack_free(stack);
-			return (NULL);
-		}
+			error(stack, NULL);
 		if (!stack)
 			stack = new_node;
 		else
@@ -84,14 +83,18 @@ t_stack	*parse_multiple_args(int argc, char *argv[])
 int	main(int argc, char *argv[])
 {
 	t_stack	*a;
+	t_stack	*b;
 	size_t	size;
 
+	b = NULL;
 	if (argc < 2)
 		return (0);
 	if (argc == 2)
 		a = parse_single_arg(argv[1]); // TODO: not working, fix
 	else
 		a = parse_multiple_args(argc, argv);
+	if (has_duplicates(a))
+		error(a, b);
 	size = stack_size(a);
 	if (size < 2)
 		return (0);
@@ -104,5 +107,6 @@ int	main(int argc, char *argv[])
 		// TODO: implement turkish sorting
 	}
 	stack_free(a);
+	stack_free(b);
 	return (0);
 }
