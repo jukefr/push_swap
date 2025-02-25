@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:40:53 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 21:38:22 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/25 14:29:58 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,8 @@ static void	push(t_stack **dst, t_stack **src)
 	first_dst = stack_first(dst);
 	first_src = stack_first(src);
 	second_src = first_src->next;
-	second_src->prev = NULL;
+	if (second_src)
+		second_src->prev = NULL;
 	if (first_dst)
 		first_dst->prev = first_src;
 	first_src->next = first_dst;

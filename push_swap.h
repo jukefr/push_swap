@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:11 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 21:37:45 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/25 14:18:32 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,8 @@ void				error(t_stack **a, t_stack **b);
 void				free_split(char **split);
 
 void				set_index(t_stack **stack);
-void				set_target(t_stack **src, t_stack **dst);
+void				set_target_smallest(t_stack **src, t_stack **dst);
+void				set_target_biggest(t_stack **src, t_stack **dst);
 void				set_cost(t_stack **src, t_stack **dst);
 t_stack				*set_cheapest(t_stack **stack);
 

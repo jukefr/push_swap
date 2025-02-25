@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 17:50:12 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 21:37:07 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/25 14:28:01 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	sort_turkish(t_stack **a, t_stack **b)
 	{
 		set_index(a);
 		set_index(b);
-		set_target(a, b);
+		set_target_smallest(a, b);
 		set_cost(a, b);
 		cheapest = set_cheapest(a);
 		if (cheapest->above_median == false
@@ -68,4 +68,26 @@ void	sort_turkish(t_stack **a, t_stack **b)
 		pb(a, b);
 	}
 	sort_3(a);
+	while (*b)
+	{
+		set_index(a);
+		set_index(b);
+		set_target_biggest(b, a);
+		while (stack_first(a) != (*b)->target)
+		{
+			if ((*b)->target->above_median == false)
+				rra(a);
+			else
+				ra(a);
+		}
+		pa(a, b);
+	}
+	set_index(a);
+	while (stack_first(a)->value != stack_min(a)->value)
+	{
+		if (stack_first(a)->above_median == false)
+			rra(a);
+		else
+			ra(a);
+	}
 }
