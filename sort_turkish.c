@@ -6,10 +6,11 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 17:50:12 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/25 14:28:01 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/25 16:34:21 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft/libft.h"
 #include "push_swap.h"
 
 void	sort_turkish(t_stack **a, t_stack **b)
@@ -22,52 +23,46 @@ void	sort_turkish(t_stack **a, t_stack **b)
 		pb(a, b);
 	while (stack_size(a) > 3 && !is_sorted(a))
 	{
+		// ft_printf("part 1\n");
 		set_index(a);
 		set_index(b);
 		set_target_smallest(a, b);
 		set_cost(a, b);
 		cheapest = set_cheapest(a);
-		if (cheapest->above_median == false
-			&& cheapest->target->above_median == false)
+		if (*b && cheapest->target)
 		{
 			while (stack_first(a) != cheapest
 				&& stack_first(b) != cheapest->target)
 			{
-				rrr(a, b);
+				if (cheapest->above_median == false
+					&& cheapest->target->above_median == false)
+					rr(a, b);
+				else if (cheapest->above_median == true
+					&& cheapest->target->above_median == true)
+					rrr(a, b);
+				else
+					break ;
 			}
 		}
-		else if (cheapest->above_median == true
-			&& cheapest->target->above_median == true)
+		while (stack_first(a) != cheapest)
 		{
-			while (stack_first(a) != cheapest
-				&& stack_first(b) != cheapest->target)
-			{
-				rr(a, b);
-			}
-		}
-		if (cheapest->above_median == false)
-		{
-			while (stack_first(a) != cheapest)
+			if (cheapest->above_median == true)
 				rra(a);
-		}
-		else
-		{
-			while (stack_first(a) != cheapest)
+			else
 				ra(a);
 		}
-		if (cheapest->target->above_median == false)
+		while (stack_first(b) != cheapest->target)
 		{
-			while (stack_first(b) != cheapest->target)
+			if (cheapest->target->above_median == true)
 				rrb(b);
-		}
-		else
-		{
-			while (stack_first(b) != cheapest->target)
+			else
 				rb(b);
 		}
 		pb(a, b);
 	}
+	// ft_printf("part 2\n");
 	sort_3(a);
+	// ft_printf("part 2.5\n");
 	while (*b)
 	{
 		set_index(a);
@@ -75,17 +70,18 @@ void	sort_turkish(t_stack **a, t_stack **b)
 		set_target_biggest(b, a);
 		while (stack_first(a) != (*b)->target)
 		{
-			if ((*b)->target->above_median == false)
+			if ((*b)->target->above_median == true)
 				rra(a);
 			else
 				ra(a);
 		}
 		pa(a, b);
 	}
+	// ft_printf("part 3\n");
 	set_index(a);
-	while (stack_first(a)->value != stack_min(a)->value)
+	while (stack_first(a) != stack_min(a))
 	{
-		if (stack_first(a)->above_median == false)
+		if (stack_first(a)->above_median == true)
 			rra(a);
 		else
 			ra(a);

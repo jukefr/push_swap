@@ -6,11 +6,13 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/24 21:36:41 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/25 14:18:01 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/25 17:11:08 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft/libft.h"
 #include "push_swap.h"
+#include <limits.h>
 
 void	set_index(t_stack **stack)
 {
@@ -40,22 +42,26 @@ void	set_target_smallest(t_stack **src, t_stack **dst)
 	t_stack	*current_src;
 	t_stack	*current_dst;
 	t_stack	*closest;
+	long	smallest_diff;
+	long	current_diff;
 
 	current_src = stack_first(src);
 	while (current_src)
 	{
 		current_dst = stack_first(dst);
 		closest = NULL;
+		smallest_diff = LONG_MAX;
 		if (stack_min(dst)->value > current_src->value)
 			closest = stack_max(dst);
 		else
 			while (current_dst)
 			{
-				if (!closest)
+				current_diff = current_dst->value - current_src->value;
+				if (current_diff < 0 && current_diff < smallest_diff)
+				{
+					smallest_diff = current_diff;
 					closest = current_dst;
-				else if (current_dst->value > closest->value
-					&& current_dst->value < current_src->value)
-					closest = current_dst;
+				}
 				current_dst = current_dst->next;
 			}
 		current_src->target = closest;
@@ -68,22 +74,26 @@ void	set_target_biggest(t_stack **src, t_stack **dst)
 	t_stack	*current_src;
 	t_stack	*current_dst;
 	t_stack	*closest;
+	long	smallest_diff;
+	long	current_diff;
 
 	current_src = stack_first(src);
 	while (current_src)
 	{
 		current_dst = stack_first(dst);
 		closest = NULL;
+		smallest_diff = LONG_MAX;
 		if (stack_max(dst)->value < current_src->value)
 			closest = stack_min(dst);
 		else
 			while (current_dst)
 			{
-				if (!closest)
+				current_diff = current_dst->value - current_src->value;
+				if (current_diff > 0 && current_diff < smallest_diff)
+				{
+					smallest_diff = current_diff;
 					closest = current_dst;
-				else if (current_dst->value < closest->value
-					&& current_dst->value > current_src->value)
-					closest = current_dst;
+				}
 				current_dst = current_dst->next;
 			}
 		current_src->target = closest;
