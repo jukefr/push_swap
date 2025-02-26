@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:27:41 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 21:38:56 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/26 13:51:20 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ static void	swap(t_stack **stack)
 		return ;
 	first = stack_first(stack);
 	second = first->next;
+	second->next->prev = first;
 	*stack = second;
 	first->next = second->next;
 	second->next = first;
