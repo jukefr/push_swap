@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/24 21:36:41 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/26 13:53:47 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/27 19:04:42 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,8 +56,8 @@ void	set_target_smallest(t_stack **src, t_stack **dst)
 		else
 			while (current_dst)
 			{
-				current_diff = current_dst->value - current_src->value;
-				if (current_diff < 0 && current_diff < smallest_diff)
+				current_diff = current_src->value - current_dst->value;
+				if (current_diff > 0 && current_diff < smallest_diff)
 				{
 					smallest_diff = current_diff;
 					closest = current_dst;
