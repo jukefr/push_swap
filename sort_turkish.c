@@ -14,8 +14,7 @@
 
 static void	optimize_rotations(t_stack **a, t_stack **b, t_stack *cheapest)
 {
-	while (stack_first(a) != cheapest
-		&& stack_first(b) != cheapest->target)
+	while (stack_first(a) != cheapest && stack_first(b) != cheapest->target)
 	{
 		if (cheapest->above_median == false
 			&& cheapest->target->above_median == false)
@@ -96,7 +95,6 @@ void	sort_turkish(t_stack **a, t_stack **b)
 		pb(a, b);
 	if (stack_size(a) > 3 && !is_sorted(a))
 		pb(a, b);
-	
 	prepare_stacks(a, b);
 	sort_3(a);
 	finalize_sort(a, b);

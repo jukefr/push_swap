@@ -124,7 +124,8 @@ static int	calculate_node_cost(t_stack *node, size_t stack_size)
 		return (stack_size - node->index);
 }
 
-static void	calculate_push_cost(t_stack *current_src, int cost_src, int cost_dst)
+static void	calculate_push_cost(t_stack *current_src, int cost_src,
+		int cost_dst)
 {
 	if (current_src->above_median == current_src->target->above_median)
 	{
