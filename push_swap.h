@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:11 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/27 21:03:53 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/27 21:35:16 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,5 +71,9 @@ void				set_target_smallest(t_stack **src, t_stack **dst);
 void				set_target_biggest(t_stack **src, t_stack **dst);
 void				set_cost(t_stack **src, t_stack **dst);
 t_stack				*set_cheapest(t_stack **stack);
+
+void				add_node_to_stack(t_stack **a, t_stack *new_node);
+t_stack				*parse_single_arg(t_stack **a, char *arg);
+t_stack				*parse_multiple_args(t_stack **a, int argc, char *argv[]);
 
 #endif // PUSH_SWAP_H
