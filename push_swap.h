@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:11 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/25 14:18:32 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/27 21:03:53 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <stdbool.h>
 # include <stddef.h>
+# include <stdlib.h>
 
 typedef struct s_stack
 {

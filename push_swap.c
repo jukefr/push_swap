@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:07 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/27 20:46:34 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/27 21:03:48 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,18 @@ t_stack	*parse_multiple_args(t_stack **a, int argc, char *argv[])
 	return (*a);
 }
 
+static void	sort_based_on_size(t_stack **a, t_stack **b, size_t size)
+{
+	if (size < 2)
+		return ;
+	if (size == 2)
+		sort_2(a);
+	else if (size == 3)
+		sort_3(a);
+	else
+		sort_turkish(a, b);
+}
+
 int	main(int argc, char *argv[])
 {
 	t_stack	*a;
@@ -105,14 +117,7 @@ int	main(int argc, char *argv[])
 	if (is_sorted(&a))
 		return (0);
 	size = stack_size(&a);
-	if (size < 2)
-		return (0);
-	if (size == 2)
-		sort_2(&a);
-	else if (size == 3)
-		sort_3(&a);
-	else
-		sort_turkish(&a, &b);
+	sort_based_on_size(&a, &b, size);
 	stack_free(&a);
 	stack_free(&b);
 	return (0);

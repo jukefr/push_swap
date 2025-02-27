@@ -6,12 +6,11 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/24 17:38:26 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 17:39:17 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/27 21:04:43 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdlib.h>
 
 void	free_split(char **split)
 {

@@ -6,39 +6,39 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 15:27:41 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/26 13:51:20 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/27 21:03:43 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
 #include "push_swap.h"
 
-static void	swap(t_stack **stack)
+void	swap(t_stack **stack)
 {
-	size_t	size;
 	t_stack	*first;
 	t_stack	*second;
 
-	size = stack_size(stack);
-	if (size < 2)
-		return ;
 	first = stack_first(stack);
+	if (!first || !first->next)
+		return ;
 	second = first->next;
-	second->next->prev = first;
-	*stack = second;
+	if (second->next)
+		second->next->prev = first;
 	first->next = second->next;
-	second->next = first;
 	first->prev = second;
+	second->next = first;
 	second->prev = NULL;
+	*stack = stack_first(stack);
 }
+
 /*
 	sa(a) : Swap the first 2 elements at the top of stack a.
 	Do nothing if there is only one or no elements.
 */
 void	sa(t_stack **a)
 {
-	ft_printf("sa\n");
 	swap(a);
+	ft_printf("sa\n");
 	set_index(a);
 }
 
@@ -48,8 +48,8 @@ void	sa(t_stack **a)
 */
 void	sb(t_stack **b)
 {
-	ft_printf("sb\n");
 	swap(b);
+	ft_printf("sb\n");
 	set_index(b);
 }
 
@@ -58,9 +58,9 @@ void	sb(t_stack **b)
 */
 void	ss(t_stack **a, t_stack **b)
 {
-	ft_printf("ss\n");
 	swap(a);
 	swap(b);
+	ft_printf("ss\n");
 	set_index(a);
 	set_index(b);
 }

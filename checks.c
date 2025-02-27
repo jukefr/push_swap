@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/24 15:40:49 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/24 18:49:31 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/27 21:03:19 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,23 +15,29 @@
 #include <limits.h>
 #include <stdbool.h>
 
+static bool	is_duplicate(int value, t_stack *stack)
+{
+	while (stack)
+	{
+		if (stack->value == value)
+			return (true);
+		stack = stack->next;
+	}
+	return (false);
+}
+
 bool	has_duplicates(t_stack **a)
 {
-	t_stack	*outer_loop;
-	t_stack	*inner_loop;
+	t_stack	*current;
+	int		value;
 
-	outer_loop = stack_first(a);
-	while (outer_loop)
+	current = stack_first(a);
+	while (current)
 	{
-		inner_loop = stack_first(a);
-		while (inner_loop)
-		{
-			if (outer_loop->value == inner_loop->value
-				&& outer_loop != inner_loop)
-				return (true);
-			inner_loop = inner_loop->next;
-		}
-		outer_loop = outer_loop->next;
+		value = current->value;
+		if (is_duplicate(value, current->next))
+			return (true);
+		current = current->next;
 	}
 	return (false);
 }
@@ -77,18 +83,18 @@ bool	is_int(char *str)
 bool	is_sorted(t_stack **a)
 {
 	t_stack *current;
-	t_stack *next;
+	int prev_value;
 
 	current = stack_first(a);
+	if (!current)
+		return (true);
+	prev_value = current->value;
+	current = current->next;
 	while (current)
 	{
-		next = current->next;
-		while (next)
-		{
-			if (current->value > next->value)
-				return (false);
-			next = next->next;
-		}
+		if (prev_value > current->value)
+			return (false);
+		prev_value = current->value;
 		current = current->next;
 	}
 	return (true);
