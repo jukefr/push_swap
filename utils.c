@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/24 17:38:26 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/27 21:04:43 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/27 21:27:04 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	free_split(char **split)
 {
-	size_t counter;
+	size_t	counter;
 
 	counter = 0;
 	while (split[counter])

@@ -6,14 +6,13 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/24 15:40:49 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/27 21:03:19 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/27 21:29:26 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
 #include "push_swap.h"
 #include <limits.h>
-#include <stdbool.h>
 
 static bool	is_duplicate(int value, t_stack *stack)
 {
@@ -57,6 +56,7 @@ bool	is_numeric(char *str)
 	}
 	return (true);
 }
+
 bool	is_int(char *str)
 {
 	size_t	len;
@@ -80,10 +80,11 @@ bool	is_int(char *str)
 	}
 	return (true);
 }
+
 bool	is_sorted(t_stack **a)
 {
-	t_stack *current;
-	int prev_value;
+	t_stack	*current;
+	int		prev_value;
 
 	current = stack_first(a);
 	if (!current)

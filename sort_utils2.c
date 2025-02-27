@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 20:51:20 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/27 21:04:11 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/27 21:26:49 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,9 +77,9 @@ static void	calculate_push_cost(t_stack *current_src, int cost_src,
 
 void	set_cost(t_stack **src, t_stack **dst)
 {
-	t_stack *current_src;
-	int cost_src;
-	int cost_dst;
+	t_stack	*current_src;
+	int		cost_src;
+	int		cost_dst;
 
 	current_src = stack_first(src);
 	while (current_src)

@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 20:52:20 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/27 21:04:14 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/27 21:28:27 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 t_stack	*set_cheapest(t_stack **stack)
 {
-	t_stack *current;
-	t_stack *cheapest;
+	t_stack	*current;
+	t_stack	*cheapest;
 
 	current = stack_first(stack);
 	cheapest = NULL;
