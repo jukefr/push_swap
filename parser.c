@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 21:30:34 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/27 21:34:09 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/28 04:07:29 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,11 @@ t_stack	*parse_single_arg(t_stack **a, char *arg)
 	split_size = 0;
 	while (split[split_size])
 		split_size++;
+	if (split_size == 0)
+	{
+		free_split(split);
+		error(a, NULL);
+	}
 	counter = 0;
 	while (counter < split_size)
 	{
