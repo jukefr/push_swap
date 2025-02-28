@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 21:30:34 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/28 04:07:29 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/28 04:16:19 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,8 @@ static void	validate_and_add_node(t_stack **a, char **split, size_t i)
 {
 	t_stack	*new_node;
 
-	if (!is_numeric(split[i]) || !is_int(split[i]))
+	if (is_empty(split[i]) || is_single_minus(split[i]) || !is_numeric(split[i])
+		|| !is_int(split[i]))
 	{
 		free_split(split);
 		error(a, NULL);
@@ -80,7 +81,8 @@ t_stack	*parse_multiple_args(t_stack **a, int argc, char *argv[])
 	i = 1;
 	while (i < argc)
 	{
-		if (!is_numeric(argv[i]) || !is_int(argv[i]))
+		if (is_empty(argv[i]) || is_single_minus(argv[i])
+			|| !is_numeric(argv[i]) || !is_int(argv[i]))
 			error(a, NULL);
 		new_node = stack_new(ft_atoi(argv[i]));
 		if (!new_node)
