@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/30 12:00:07 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/27 21:34:31 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/28 05:31:49 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,11 @@ int	main(int argc, char *argv[])
 	if (has_duplicates(&a))
 		error(&a, &b);
 	if (is_sorted(&a))
+	{
+		stack_free(&a);
+		stack_free(&b);
 		return (0);
+	}
 	size = stack_size(&a);
 	sort_based_on_size(&a, &b, size);
 	stack_free(&a);
