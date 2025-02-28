@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 20:53:10 by kjullien          #+#    #+#             */
-/*   Updated: 2025/02/27 21:26:31 by kjullien         ###   ########.fr       */
+/*   Updated: 2025/02/28 03:58:13 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ void	stack_free(t_stack **stack)
 	t_stack	*current;
 	t_stack	*next;
 
+	if (!stack)
+		return ;
 	current = stack_first(stack);
 	while (current)
 	{
